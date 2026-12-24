@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# RTL simulation
+sim_build/
+obj_dir/
+*.vcd
+*.fst
+*.vvp
+results.xml
+
+# Gowin generated files
+impl/
+*.gprj.user
+*.gprj.bak
+
+# Build artifacts
+build/
+*.log
+*.tmp
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
