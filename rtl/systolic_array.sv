@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 
 module systolic_array #(
-    parameter N = 2
+    parameter N = 11
 )
 (
     input logic signed [7:0] a_in [0:N-1],
