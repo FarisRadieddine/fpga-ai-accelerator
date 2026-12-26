@@ -11,6 +11,7 @@ module matrix_loader #(
     input logic start,
     output logic signed [7:0] a_out [0:N-1],
     output logic signed [7:0] b_out [0:N-1],
+    output logic busy,
     output logic done
 );
     parameter IDLE = 0, RUN = 1, DONE = 2;
@@ -66,5 +67,6 @@ module matrix_loader #(
     end
 
     assign done = (state == DONE);
+    assign busy = (state == RUN);
 
 endmodule
