@@ -56,10 +56,12 @@ async def check_matrix_loader(dut, A, B, reset=0, pause_midway = 0):
         assert np.array_equal(exp_a_out, actual_a_out), f"Expected a_out = {exp_a_out}, received a_out = {actual_a_out}"
         assert np.array_equal(exp_b_out, actual_b_out), f"Expected b_out = {exp_b_out}, received b_out = {actual_b_out}"
         assert dut.done.value == 0, f"Premature done at cycle {i}!"
+        assert dut.busy.value == (0 if reset else 1), f"Incorrect busy at cycle {i}!"
 
     if not reset:
         await FallingEdge(dut.clk)
         assert dut.done.value == 1, "Done failed!"
+        assert dut.busy.value == 0, "Busy failed!"
 
         await FallingEdge(dut.clk)
         assert dut.done.value == 0, "Done did not reset!"
