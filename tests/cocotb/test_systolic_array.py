@@ -20,7 +20,7 @@ async def check_systolic_array(dut, A, B, reset, enable, pause_midway = 0):
     initial_output = np.array([[dut.c_out[i][j].value.to_signed() for j in range(N)] for i in range(N)], dtype=np.int32)
 
     for i in range(3 * N - 2):
-        if (pause_midway and N == N//2):
+        if pause_midway and i == max(1, N//2):
             c_out_cpy = np.array([[dut.c_out[i][j].value.to_signed() for j in range(N)] for i in range(N)], dtype=np.int32)
             dut.enable.value = 0
 
@@ -81,8 +81,8 @@ async def test_random(dut):
 
     for i in range(100):
         await reset_dut(dut)
-        A = rng.integers(low=-128, high=127, size=(N, N), dtype=np.int8)
-        B = rng.integers(low=-128, high=127, size=(N, N), dtype=np.int8)
+        A = rng.integers(low=-128, high=128, size=(N, N), dtype=np.int8)
+        B = rng.integers(low=-128, high=128, size=(N, N), dtype=np.int8)
         await check_systolic_array(dut, A, B, 0, 1)
 
     dut._log.info("Random test passed!")
@@ -97,8 +97,8 @@ async def test_disable(dut):
     rng = np.random.default_rng(123)
 
     await reset_dut(dut)
-    A = rng.integers(low=-128, high=127, size=(N, N), dtype=np.int8)
-    B = rng.integers(low=-128, high=127, size=(N, N), dtype=np.int8)
+    A = rng.integers(low=-128, high=128, size=(N, N), dtype=np.int8)
+    B = rng.integers(low=-128, high=128, size=(N, N), dtype=np.int8)
     await check_systolic_array(dut, A, B, 0, 1, pause_midway=1)
 
     dut._log.info("Disable test passed!")
