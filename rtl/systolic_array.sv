@@ -1,60 +1,35 @@
 `timescale 1ns/1ps
 
-module systolic_array(
-    input logic signed [7:0] a_in [0:1],
-    input logic signed [7:0] b_in [0:1],
+module systolic_array #(
+    parameter N = 2
+)
+(
+    input logic signed [7:0] a_in [0:N-1],
+    input logic signed [7:0] b_in [0:N-1],
     input logic clk,
     input logic enable,
     input logic reset,
-    output logic signed [31:0] c_out [0:1][0:1]
+    output logic signed [31:0] c_out [0:N-1][0:N-1]
 );
-    logic [7:0] out00 [0:1];
-    logic [7:0] out01 [0:1];
-    logic [7:0] out10 [0:1];
-    logic [7:0] unused_out11 [0:1];
+    logic signed [7:0] a_wire [0:N-1][0:N-1];
+    logic signed [7:0] b_wire [0:N-1][0:N-1];
 
-    pe u_pe00 (
-        .a_in(a_in[0]),
-        .b_in(b_in[0]),
-        .clk(clk),
-        .enable(enable),
-        .reset(reset),
-        .a_out(out00[0]),
-        .b_out(out00[1]),
-        .acc(c_out[0][0])
-    );
+    genvar i, j;
 
-    pe u_pe01 (
-        .a_in(out00[0]),
-        .b_in(b_in[1]),
-        .clk(clk),
-        .enable(enable),
-        .reset(reset),
-        .a_out(out01[0]),
-        .b_out(out01[1]),
-        .acc(c_out[0][1])
-    );
-
-    pe u_pe10 (
-        .a_in(a_in[1]),
-        .b_in(out00[1]),
-        .clk(clk),
-        .enable(enable),
-        .reset(reset),
-        .a_out(out10[0]),
-        .b_out(out10[1]),
-        .acc(c_out[1][0])
-    );
-
-    pe u_pe11 (
-        .a_in(out10[0]),
-        .b_in(out01[1]),
-        .clk(clk),
-        .enable(enable),
-        .reset(reset),
-        .a_out(unused_out11[0]),
-        .b_out(unused_out11[1]),
-        .acc(c_out[1][1])
-    );
-
+    generate
+        for (i = 0; i < N; i = i + 1) begin : rows
+            for (j = 0; j < N; j = j + 1) begin : cols
+                pe u_pe (
+                    .a_in((j == 0) ? a_in[i] : a_wire[i][j-1]),
+                    .b_in((i == 0) ? b_in[j] : b_wire[i-1][j]),
+                    .clk(clk),
+                    .enable(enable),
+                    .reset(reset),
+                    .a_out(a_wire[i][j]),
+                    .b_out(b_wire[i][j]),
+                    .acc(c_out[i][j])
+                );
+            end
+        end
+    endgenerate
 endmodule
