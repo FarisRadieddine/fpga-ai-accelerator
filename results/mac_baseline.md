@@ -1,4 +1,4 @@
-INT8 MAC Synthesis Baseline
+# INT8 MAC Synthesis Baseline
 
 - DSP primitives: 1 x MULTADDALU18X18
 - LUTs: 0
