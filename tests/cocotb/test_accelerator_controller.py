@@ -23,9 +23,7 @@ async def reset_dut(dut):
 
 async def check_load(dut, A, B, rx_stalls=0):
     dut.reset.value = 0
-    
-    N = len(A)
-    
+        
     dut.drdy.value = 1
     await FallingEdge(dut.clk)
 
@@ -77,8 +75,6 @@ async def check_compute_and_send(dut, C, tx_backpressure=0):
     dut.reset.value = 0
     dut.core_done.value = 0
     dut.tx_available.value = 0
-
-    N = len(C)
 
     assert (dut.core_reset.value == 1), f"Failed to reset core!"
     assert (dut.core_start.value == 0), f"Core was prematurely started!"
