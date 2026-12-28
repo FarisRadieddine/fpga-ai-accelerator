@@ -12,3 +12,4 @@ COMPILE_ARGS += -GN=$(N)
 SIM_BUILD = sim_build/$(COCOTB_TOPLEVEL)_$(N)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
+export N
